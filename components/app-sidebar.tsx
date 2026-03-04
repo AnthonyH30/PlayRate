@@ -92,25 +92,21 @@ const data = {
       ],
     },
     {
-      title: "Settings",
+      title: "Theme",
       url: "#",
       icon: Settings2,
-      items: [
+      themeOptions: [
         {
-          title: "General",
-          url: "#",
+          title: "Light",
+          name: "light",
         },
         {
-          title: "Team",
-          url: "#",
+          title: "Dark",
+          name: "dark",
         },
         {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
+          title: "System",
+          name: "system",
         },
       ],
     },
@@ -141,7 +137,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <StatusSwitcher status={data.status} />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain themes={data.navMain} />
         <NavProjects projects={data.projects} />
       </SidebarContent>
       <SidebarFooter>

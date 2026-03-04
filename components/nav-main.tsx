@@ -17,26 +17,29 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
+import { useTheme } from "next-themes";
 
 export function NavMain({
-  items,
+  themes,
 }: {
-  items: {
+  themes: {
     title: string;
     url: string;
     icon?: LucideIcon;
     isActive?: boolean;
-    items?: {
+    themeOptions?: {
       title: string;
-      url: string;
+      name: string;
     }[];
   }[];
 }) {
+  const { setTheme } = useTheme();
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
-        {items.map((item) => (
+        {themes.map((item) => (
           <Collapsible
             key={item.title}
             asChild
@@ -53,12 +56,12 @@ export function NavMain({
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarMenuSub>
-                  {item.items?.map((subItem) => (
-                    <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
-                          <span>{subItem.title}</span>
-                        </a>
+                  {item.themeOptions?.map((options) => (
+                    <SidebarMenuSubItem key={options.title}>
+                      <SidebarMenuSubButton
+                        onClick={() => setTheme(options.name)}
+                      >
+                        <span>{options.title}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   ))}
